@@ -1,13 +1,13 @@
 # PUSL3123 – Artificial Intelligence & Machine Learning Coursework
 
-This repository contains our group submission for **PUSL3123 (Artificial Intelligence & Machine Learning)**, covering neural network fundamentals, convolutional architectures, optimization dynamics and model capacity trade-offs implemented in Python and PyTorch.
+This repository contains our group submission for **PUSL3123 (Artificial Intelligence & Machine Learning)**, covering neural network fundamentals, convolutional architectures, optimization dynamics and model capacity trade offs implemented in Python and PyTorch.
 
 ## Contributors & Task Allocation
 
 | Team Member | GitHub | Assigned Exercises | Focus Areas |
 
 | **Kumarage Isiwara Didulani** | [@IsiwaraKumarage8](https://github.com/IsiwaraKumarage8) | Exercises 1 & 2 | Multi Layer Perceptron (MLP) training on CIFAR-10 and CNN vs. MLP architecture comparison |
-| **Sithuli Somachandra** | Sithuli Somachandra | Exercises 3 & 4 | Optimizer behavior, loss convergence, and network depth/width scaling analysis |
+| **Sithuli Somachandra** | (https://github.com/Sithuli313) | Exercises 3 & 4 | Optimizer behavior, loss convergence and network depth/width scaling analysis |
 
 
 ## Repository Structure
