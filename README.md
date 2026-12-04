@@ -30,33 +30,69 @@ PUSL3123-AI-ML-Coursework/
 │       └── exercise_4.ipynb
 └── README.md
 
-## Exercise Breakdown & Key Findings
+## Dataset and Experimental Setup
 
-### Exercise 1: Multi-Layer Perceptron (MLP) on CIFAR-10
+CIFAR-10 contains 60,000 colour images (32 × 32 pixels) in 10 classes.
 
-* **Notebook:** [`Assessment_1/notebooks/Exercise_1.ipynb`](https://www.google.com/search?q=Assessment_1/notebooks/Exercise_1.ipynb)
-* **Output Figure:** `Assessment_1/figures/exercise_1_mlp_loss.png`
-* **Summary:** Built and trained a baseline Multi-Layer Perceptron (MLP) on flattened image inputs from the CIFAR-10 dataset. Tracked training and validation loss curves across epochs to establish baseline classification performance and observe how fully connected layers handle raw pixel representations.
+| Setting | Value |
 
-### Exercise 2: Convolutional Neural Network (CNN) vs. MLP Comparison
+| Data split | 45,000 training, 5,000 validation, 10,000 test |
+| Preprocessing | Per-channel normalisation |
+| Batch size | 64 |
+| Optimiser | Adam, learning rate 0.001 |
+| Loss function | Cross-entropy |
+| Epochs | 20 |
+| Random seed | 42 |
 
-* **Notebook:** [`Assessment_1/notebooks/Exercise_2.ipynb`](https://www.google.com/search?q=Assessment_1/notebooks/Exercise_2.ipynb)
-* **Output Figure:** `Assessment_1/figures/exercise_2_cnn_vs_mlp.png`
-* **Summary:** Designed a Convolutional Neural Network (CNN) and benchmarked it directly against the Exercise 1 MLP under matched training conditions. The comparison highlights how spatial feature extraction via convolutional and pooling layers improves generalization and test accuracy while reducing parameter inefficiency on image data.
+The test set is not used for training.
 
-### Exercise 3: Optimization & Loss Convergence Analysis
+## Exercises and Key Findings
 
-* **Notebook:** [`Assessment_1/notebooks/exercise_3.ipynb`](https://www.google.com/search?q=Assessment_1/notebooks/exercise_3.ipynb)
-* **Output Figures:** `Assessment_1/figures/exercise_3_losses.png`, `Assessment_1/figures/exercise_3_bar_chart.png`
-* **Summary:** Investigated how different optimization strategies and training configurations influence gradient descent stability, convergence speed, and final classification metrics across training runs.
+### Exercise 1: Multi-Layer Perceptron
 
-### Exercise 4: Network Width, Depth & Model Complexity Trade-offs
+A three-layer MLP (3,072 → 512 → 256 → 10) provides our first reference point.
 
-* **Notebook:** [`Assessment_1/notebooks/exercise_4.ipynb`](https://www.google.com/search?q=Assessment_1/notebooks/exercise_4.ipynb)
-* **Output Figures:** `Assessment_1/figures/exercise_4_width_depth.png`, `Assessment_1/figures/exercise_4_trainloss.png`, `Assessment_1/figures/exercise_4_complexity.png`, `Assessment_1/figures/exercise_4_analysis.png`
-* **Summary:** Evaluated how scaling network depth (number of layers) and width (hidden units per layer) affects representational capacity, training loss trajectories, computational complexity, and overfitting behavior.
+| Parameters | Validation accuracy | Test accuracy |
+|---|---|---|
+| 1,707,274 | 51.12% | 51.06% |
 
----
+The model overfits clearly: validation loss is lowest early in training and then rises. Flattening the images also removes their explicit spatial layout.
+
+### Exercise 2: Convolutional Neural Network
+
+A CNN with three trainable layers (two convolutional and one linear) replaces the MLP.
+
+| Model | Parameters | Validation accuracy | Test accuracy |
+|---|---|---|---|
+| MLP | 1,707,274 | 51.12% | 51.06% |
+| CNN | 60,362 | 69.26% | 69.40% |
+
+The CNN is much more accurate with about 28 times fewer parameters, helped by local receptive fields and weight sharing. It still overfits.
+
+### Exercise 3: Regularisation and Generalisation
+
+Dropout and data augmentation are each tested separately against the CNN from Exercise 2.
+
+| Model | Training accuracy | Validation accuracy | Test accuracy |
+|---|---|---|---|
+| Baseline | 90.02% | 69.26% | 69.40% |
+| Dropout | 65.33% | 70.48% | 71.35% |
+| Data augmentation | 69.68% | 72.40% | 73.08% |
+
+Both methods improve test accuracy, with augmentation giving the larger gain. Training accuracy here is recorded during training, with dropout or augmentation active, so it is not directly comparable with test accuracy.
+
+### Exercise 4: Effect of Width and Depth
+
+| Model | Channels | Parameters | Final training loss | Validation accuracy | Test accuracy |
+|---|---|---|---|---|---|
+| W1 | 16, 32 | 25,578 | 0.5794 | 68.22% | 67.60% |
+| W2 | 32, 64 | 60,362 | 0.2682 | 69.96% | 69.12% |
+| W3 | 64, 128 | 157,578 | 0.1870 | 70.16% | 70.79% |
+| D1 | 32, 64 | 60,362 | 0.2700 | 69.48% | 69.00% |
+| D2 | 32, 64, 128 | 113,738 | 0.1013 | 74.40% | 73.62% |
+| D3 | 32, 64, 128, 256 | 398,666 | 0.0785 | 74.66% | 74.85% |
+
+Increasing depth helped more than increasing width. D2 outperforms the wider W3 with fewer parameters, while D3 adds little validation accuracy for a large increase in size. W2 and D1 share one architecture and their small difference comes from a different batch order.
 
 ## Environment & How to Run
 
